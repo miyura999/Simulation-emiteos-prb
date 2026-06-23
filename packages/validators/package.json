@@ -1,0 +1,13 @@
+{
+  "name": "@emiteos/validators",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,30 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy root files
+COPY package.json pnpm-workspace.yaml yarn.lock* ./
+
+# Copy packages
+COPY packages ./packages
+
+# Copy web app
+COPY apps/web ./apps/web
+
+# Install dependencies
+RUN npm install -g pnpm && pnpm install
+
+# Generate Prisma client
+WORKDIR /app/packages/db
+RUN npx prisma generate
+
+WORKDIR /app/apps/web
+
+# Build Next.js
+RUN pnpm build
+
+# Expose port
+EXPOSE 3000
+
+# Run Next.js
+CMD ["pnpm", "start"]

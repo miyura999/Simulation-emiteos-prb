@@ -1,0 +1,37 @@
+{
+  "name": "emiteos",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"cd apps/api && bun run dev\" \"cd apps/web && bun run dev\"",
+    "build": "bun run build:api && bun run build:web",
+    "build:api": "cd apps/api && bun run build",
+    "build:web": "cd apps/web && bun run build",
+    "start": "concurrently \"cd apps/api && bun run start\" \"cd apps/web && bun run start\"",
+    "start:api": "cd apps/api && bun run start",
+    "start:web": "cd apps/web && bun run start",
+    "db:push": "cd packages/db && bun prisma db push",
+    "db:seed": "cd packages/db && bun run seed.ts",
+    "db:reset": "cd packages/db && bun prisma migrate reset --force && bun run seed.ts",
+    "db:studio": "cd packages/db && bun prisma studio",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:build": "docker-compose build",
+    "lint": "bun run lint:api && bun run lint:web",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@prisma/client": "^7.8.0",
+    "concurrently": "^9.0.1",
+    "prisma": "^7.8.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

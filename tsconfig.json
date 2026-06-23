@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "jsx": "preserve",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./",
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@emiteos/db": ["packages/db/src/index.ts"],
+      "@emiteos/validators": ["packages/validators/src/index.ts"],
+      "@emiteos/email": ["packages/email/src/index.ts"],
+      "@emiteos/storage": ["packages/storage/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}
